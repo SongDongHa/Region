@@ -63,13 +63,37 @@ const TERRITORY_BG = {
   '독서·글쓰기': '#f2faf4',
 }
 
-export default function TerritoryView({ territory, onBack }) {
-  const posts = DUMMY_POSTS[territory.name] || []
-  const subtopics = ['전체', ...new Set(posts.map(p => p.subtopic))]
+export default function TerritoryView({ territory, posts, onAddPost, onBack }) {
+  const territoryPosts = posts|| DUMMY_POSTS[territory.name] || []
+  const subtopics = ['전체', ...new Set(territoryPosts.map(p => p.subtopic))]
   const [activeTab, setActiveTab] = useState('전체')
   const [liked, setLiked] = useState({})
+  const [composerOpen, setComposerOpen] = useState(false)
+  const [title, setTitle] = useState('')
+  const [author, setAuthor] = useState('작성자')
+  const [subtopic, setSubtopic] = useState('')
+  const [body, setBody] = useState('')
+  const handleSubmit = () => {
+    if (!title.trim() || !author.trim()) return;
 
-  const filtered = activeTab === '전체' ? posts : posts.filter(p => p.subtopic === activeTab)
+    onAddPost?.(territory.name, {
+      title: title.trim(),
+      author: author.trim(),
+      subtopic: subtopic.trim() || '기타',
+      body: body.trim(),
+    });
+
+    setTitle('');
+    setAuthor('');
+    setSubtopic('');
+    setBody('');
+    setComposerOpen(false);
+    setActiveTab('전체');
+  };
+  const filtered =
+  activeTab === '전체'
+    ? territoryPosts
+    : territoryPosts.filter(p => p.subtopic === activeTab)
   const color = TERRITORY_COLORS[territory.name] || '#888'
   const bg = TERRITORY_BG[territory.name] || '#fafaf8'
 
@@ -157,7 +181,9 @@ export default function TerritoryView({ territory, onBack }) {
       <div style={{ maxWidth: 680, margin: '0 auto', padding: '20px 24px' }}>
 
         {/* 상단 글쓰기 유도 */}
-        <div style={{
+        <div
+           onClick={() => setComposerOpen(prev => !prev)}
+           style={{
           background: '#fff',
           border: `1.5px dashed ${color}66`,
           borderRadius: 12,
@@ -181,12 +207,119 @@ export default function TerritoryView({ territory, onBack }) {
             background: color, color: '#fff',
             padding: '5px 14px', borderRadius: 999,
             fontSize: 12, fontWeight: 700,
-          }}>글쓰기</span>
+          }}>{composerOpen ? '닫기' : '글쓰기'}</span>
         </div>
-
+        {composerOpen && (
+          <div style={{
+            background: '#fff',
+            borderRadius: 14,
+            padding: 18,
+            marginBottom: 20,
+            boxShadow: '0 1px 6px rgba(0,0,0,0.06)',
+            border: '1px solid #f0f0ee',
+            display: 'grid',
+            gap: 12,
+          }}>
+            <input
+              value={title}
+              onChange={e => setTitle(e.target.value)}
+              placeholder="글 제목"
+              style={{
+                border: '1px solid #e7e5df',
+                borderRadius: 10,
+                padding: '12px 14px',
+                fontSize: 14,
+                outline: 'none',
+              }}
+            />
+        
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <input
+                value={author}
+                onChange={e => setAuthor(e.target.value)}
+                placeholder="작성자"
+                style={{
+                  border: '1px solid #e7e5df',
+                  borderRadius: 10,
+                  padding: '12px 14px',
+                  fontSize: 14,
+                  outline: 'none',
+                }}
+              />
+              <input
+                value={subtopic}
+                onChange={e => setSubtopic(e.target.value)}
+                placeholder="서브토픽 예: 카페, 영화, 러닝"
+                style={{
+                  border: '1px solid #e7e5df',
+                  borderRadius: 10,
+                  padding: '12px 14px',
+                  fontSize: 14,
+                  outline: 'none',
+                }}
+              />
+            </div>
+        
+            <textarea
+              value={body}
+              onChange={e => setBody(e.target.value)}
+              placeholder="내용을 적어보세요"
+              rows={5}
+              style={{
+                border: '1px solid #e7e5df',
+                borderRadius: 10,
+                padding: '12px 14px',
+                fontSize: 14,
+                outline: 'none',
+                resize: 'vertical',
+                lineHeight: 1.6,
+              }}
+            />
+        
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button
+                type="button"
+                onClick={() => setComposerOpen(false)}
+                style={{
+                  border: 'none',
+                  background: '#f3f3f1',
+                  color: '#666',
+                  padding: '10px 14px',
+                  borderRadius: 999,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                취소
+              </button>
+              <button
+                type="button"
+                onClick={handleSubmit}
+                style={{
+                  border: 'none',
+                  background: color,
+                  color: '#fff',
+                  padding: '10px 16px',
+                  borderRadius: 999,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                등록
+              </button>
+            </div>
+          </div>
+        )}
         {/* 게시글 카드들 */}
-        {filtered.map((post) => (
-          <div
+        {filtered.map((post) => {
+         const currentLikes = liked[post.id] ? (post.likes || 0) + 1 : (post.likes || 0)
+          const currentViews = post.views || 0
+          const postScore = currentViews + currentLikes * 3
+
+         return (
+           <div
             key={post.id}
             style={{
               background: '#fff',
@@ -223,6 +356,10 @@ export default function TerritoryView({ territory, onBack }) {
                   lineHeight: 1.45, color: '#111',
                   marginBottom: 8,
                 }}>
+                  <div style={{ fontSize: 12, color: '#777', display: 'flex', gap: 10, marginBottom: 8 }}>
+                  <span>조회 {currentViews}</span>
+                  <span>영향력 {postScore}</span>
+                  </div>
                   {post.title}
                 </div>
                 <div style={{ fontSize: 12, color: '#aaa', display: 'flex', gap: 10 }}>
@@ -253,12 +390,13 @@ export default function TerritoryView({ territory, onBack }) {
                   fontSize: 11, fontWeight: 600,
                   color: liked[post.id] ? color : '#aaa',
                 }}>
-                  {liked[post.id] ? post.likes + 1 : post.likes}
+                  {currentLikes}
                 </span>
               </button>
             </div>
-          </div>
-        ))}
+            </div>
+         )
+        })}
       </div>
     </div>
   )

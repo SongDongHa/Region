@@ -1,4 +1,4 @@
-export const postsByTerritory = {
+export const initialPostsByTerritory = {
     카페: [
       { id: 1, title: "성수 브런치 카페 5곳", author: "먹보", views: 1204, time: "2시간 전" },
       { id: 2, title: "소금빵 잘하는 카페 정리", author: "빵순이", views: 892, time: "어제" },

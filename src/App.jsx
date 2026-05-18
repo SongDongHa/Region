@@ -3,12 +3,28 @@ import TerritoryTreemap from "./components/TerritoryTreemap";
 import TerritoryView from "./components/TerritoryView";
 import ProfileView from "./components/ProfileView";
 import IntroOverlay from "./components/IntroOverlay";
+import { initialPostsByTerritory } from "./data/posts";
 
 export default function App() {
   const [currentTerritory, setCurrentTerritory] = useState(null);
+  const [postsByTerritory, setPostsByTerritory] = useState(initialPostsByTerritory);
   const [currentScreen, setCurrentScreen] = useState("map");
   const [introOpen, setIntroOpen] = useState(true);
-
+  const handleAddPost = (territoryName, newPost) => {
+    setPostsByTerritory(prev => ({
+      ...prev,
+      [territoryName]: [
+        {
+          id: Date.now(),
+          time: '방금 전',
+          likes: 0,
+          views: 0,
+          ...newPost,
+        },
+        ...(prev[territoryName] || []),
+      ],
+    }));
+  };
   if (currentScreen === "profile") {
     return (
       <>
@@ -24,6 +40,8 @@ export default function App() {
         <IntroOverlay isOpen={introOpen} onClose={() => setIntroOpen(false)} />
         <TerritoryView
           territory={currentTerritory}
+          posts={postsByTerritory[currentTerritory.name] || []}
+          onAddPost={handleAddPost}
           onBack={() => setCurrentTerritory(null)}
         />
       </>
