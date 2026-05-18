@@ -1,0 +1,110 @@
+export const territories = {
+    name: "REGION",
+    children: [
+      {
+        name: "음식·맛집",
+        type: "base",
+        value: 82,
+        mood: "활기",
+        realtimeLabel: "성수 브런치",
+        isPrimary: true,
+        children: [
+          { name: "카페", type: "sub", value: 28, mood: "활기", realtimeLabel: "소금빵" },
+          { name: "라멘", type: "sub", value: 18, mood: "열정", realtimeLabel: "합정 신상" },
+          { name: "오마카세", type: "sub", value: 16, mood: "지적", realtimeLabel: "예약 전쟁" },
+          { name: "편의점", type: "sub", value: 10, mood: "잔잔", realtimeLabel: "신상 간식" },
+          { name: "레시피", type: "sub", value: 10, mood: "잔잔", realtimeLabel: "제철 파스타" },
+        ],
+      },
+      {
+        name: "문화·예술",
+        type: "base",
+        value: 74,
+        mood: "지적",
+        realtimeLabel: "봉준호 회고전",
+        children: [
+          { name: "영화", type: "sub", value: 24, mood: "지적", realtimeLabel: "A24" },
+          { name: "음악", type: "sub", value: 20, mood: "감각적", realtimeLabel: "내한 공연" },
+          { name: "전시", type: "sub", value: 16, mood: "잔잔", realtimeLabel: "MMCA" },
+          { name: "문학", type: "sub", value: 14, mood: "지적", realtimeLabel: "젊은 작가" },
+        ],
+      },
+      {
+        name: "여행",
+        type: "base",
+        value: 66,
+        mood: "설렘",
+        realtimeLabel: "오사카 3박4일",
+        children: [
+          { name: "일본", type: "sub", value: 24, mood: "설렘", realtimeLabel: "교토 료칸" },
+          { name: "국내", type: "sub", value: 18, mood: "잔잔", realtimeLabel: "제주 동쪽" },
+          { name: "유럽", type: "sub", value: 14, mood: "지적", realtimeLabel: "저가 항공" },
+          { name: "동남아", type: "sub", value: 10, mood: "활기", realtimeLabel: "방콕 혼여" },
+        ],
+      },
+      {
+        name: "일상·감성",
+        type: "base",
+        value: 52,
+        mood: "잔잔",
+        realtimeLabel: "퇴근 후 루틴",
+        children: [
+          { name: "루틴", type: "sub", value: 18, mood: "잔잔", realtimeLabel: "아침 정리" },
+          { name: "공간", type: "sub", value: 14, mood: "잔잔", realtimeLabel: "원룸 꾸미기" },
+          { name: "사진", type: "sub", value: 10, mood: "감각적", realtimeLabel: "봄비 기록" },
+          { name: "기록", type: "sub", value: 10, mood: "지적", realtimeLabel: "오늘의 메모" },
+        ],
+      },
+      {
+        name: "운동·건강",
+        type: "base",
+        value: 58,
+        mood: "열정",
+        realtimeLabel: "헬스 입문",
+        children: [
+          { name: "헬스", type: "sub", value: 22, mood: "열정", realtimeLabel: "3분할" },
+          { name: "러닝", type: "sub", value: 14, mood: "활기", realtimeLabel: "5K 페이스" },
+          { name: "홈트", type: "sub", value: 12, mood: "잔잔", realtimeLabel: "기구 없이" },
+          { name: "회복", type: "sub", value: 10, mood: "지적", realtimeLabel: "스트레칭" },
+        ],
+      },
+  
+      // 승격된 유동 영토 예시
+      {
+        name: "르라보",
+        type: "promoted",
+        value: 36,
+        mood: "감각적",
+        realtimeLabel: "상탈 33",
+        parentCategory: "패션·뷰티",
+        promotionMeta: {
+          userCount: 420,
+          influence: 9100,
+          velocity: 22,
+        },
+        children: [
+          { name: "향수", type: "sub", value: 18, mood: "감각적", realtimeLabel: "상탈 33" },
+          { name: "매장", type: "sub", value: 10, mood: "잔잔", realtimeLabel: "한남 방문기" },
+          { name: "핸드크림", type: "sub", value: 8, mood: "지적", realtimeLabel: "히노키" },
+        ],
+      },
+      {
+        name: "A24",
+        type: "promoted",
+        value: 30,
+        mood: "지적",
+        realtimeLabel: "신작 토론",
+        parentCategory: "문화·예술",
+        promotionMeta: {
+          userCount: 310,
+          influence: 8600,
+          velocity: 19,
+        },
+        children: [
+          { name: "추천작", type: "sub", value: 12, mood: "지적", realtimeLabel: "입문작" },
+          { name: "해석", type: "sub", value: 10, mood: "잔잔", realtimeLabel: "엔딩 해설" },
+          { name: "뉴스", type: "sub", value: 8, mood: "활기", realtimeLabel: "신작 발표" },
+        ],
+      },
+    ],
+  }
